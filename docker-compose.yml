@@ -1,0 +1,12 @@
+services:
+  evidence-api:
+    build: ./services/evidence_api
+    env_file:
+      - ./services/evidence_api/.env
+    environment:
+      DATABASE_HOST: host.docker.internal
+      STORAGE_ROOT: /data/evidence
+    volumes:
+      - ./data/evidence:/data/evidence
+    ports:
+      - "8001:8001"
